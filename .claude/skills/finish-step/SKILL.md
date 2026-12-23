@@ -24,7 +24,7 @@ Only when the user has tested the whole step; if part of the test failed, fix th
 - Check that this step's findings, dead ends and decisions are written down: docs/research/ and docs/decisions.md.
 - If the step added anything made by someone else (a library, tool, asset, or copied or adapted code), add it to README.md "Credits" with its author, license and link.
 - The commit message, as in "Commit message" above.
-- Say what comes next: the next step or to-do (the new "Now:"), and the command to start it in a new chat, in its own code block: `/build-todo N`, or `/build-todo N, step B` for the next step of a bigger to-do. On the line before it, the model to pick (the build-todo skill's model check: Opus for open design, format research or a bug with an unknown cause; Sonnet when the design is written down; Haiku for docs only), e.g. "Sonnet: the design is in the Progress list".
+- Say what comes next: the next step or to-do (the new "Now:"), and the command to start it in a new chat, in its own code block: `/build-issue N`, or `/build-issue N, step B` for the next step of a bigger to-do. On the line before it, the model to pick (the build-issue skill's model check: Opus for open design, format research or a bug with an unknown cause; Sonnet when the design is written down; Haiku for docs only), e.g. "Sonnet: the design is in the Progress list".
 
 ## Phase 2: commit (only when the user says "commit")
 Other Claude sessions may be editing this folder at the same time.

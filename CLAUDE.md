@@ -12,11 +12,11 @@ Don't build what's under "Later" in docs/todo.md until asked. Never: anything th
 - Real paths (project, download folder, tool locations): docs/local.md (gitignored).
 
 ## Working style
-- One to-do per chat, built with the /build-todo skill (`/build-todo N`, or `/build-todo N, step B` for one step of a bigger to-do). New to-dos are written with /add-todo.
+- One to-do per chat, built with the /build-issue skill (`/build-issue N`, or `/build-issue N, step B` for one step of a bigger to-do). New to-dos are written with /add-issue.
 - Commit after each working step. End a step with the finish-step skill.
 
 ## Build specifics
-Read by the /build-todo skill. Times measured 2026-11-10 (To do 1).
+Read by the /build-issue skill. Times measured 2026-11-10 (To do 1).
 - **Checks** (from the project folder, `.venv` active):
   - After each edit (fast): `ruff check .` and `ruff format .` (0.1 s together).
   - Once per step (slow): `pytest` (47 to 64 s; tests never touch the internet, the download tests fetch a clip from a web server they start on this PC and need ffmpeg) and `pyright` (1-2 s). Times measured 2026-11-14 (To do 8, step C; 25 to 37 s earlier that day, 9 to 14 s on 2026-11-12; the slowest tests are the download tests).
