@@ -3,7 +3,7 @@
 ## Goal
 A small Windows app for one person: paste a link to a video and get it on this PC as MP4 (or MP3, audio only), with progress shown. It is a thin layer on top of yt-dlp, which does the actual downloading; ffmpeg joins video and audio, and a JavaScript runtime (Deno) is needed for YouTube.
 
-Don't build what's under "Later" in docs/todo.md until asked. Never: anything that gets around DRM (Netflix, Disney+, Spotify and the like).
+Don't build issues labelled `someday` until asked. Never: anything that gets around DRM (Netflix, Disney+, Spotify and the like).
 
 ## User and environment
 - Windows 11, Python 3.13 in a project `.venv`, window made with tkinter (comes with Python).
@@ -12,7 +12,8 @@ Don't build what's under "Later" in docs/todo.md until asked. Never: anything th
 - Real paths (project, download folder, tool locations): docs/local.md (gitignored).
 
 ## Working style
-- One to-do per chat, built with the /build-issue skill (`/build-issue N`, or `/build-issue N, step B` for one step of a bigger to-do). New to-dos are written with /add-issue.
+- Tracker: GitHub issues in this repo, board "video-downloader" (user project 3); rules in docs/tracker.md. #N = To do N.
+- One issue per chat, built with the /build-issue skill (`/build-issue N`, or `/build-issue N, step B` for one step of a bigger issue). New issues are written with /add-issue.
 - Commit after each working step. End a step with the finish-step skill.
 
 ## Build specifics
@@ -32,7 +33,8 @@ Read by the /build-issue skill. Times measured 2026-11-10 (To do 1).
 - Release steps: docs/research/installer.md, "Releasing" (copy-ready commands: docs/local.md, "Releasing").
 
 ## Status
-Now and next: the "Where we are" block at the top of docs/todo.md.
+Now and next: the In progress and Todo cards on the board (docs/tracker.md).
+To watch at the next yt-dlp release: does the installed app update itself (docs/research/yt-dlp-update.md, "Still not checked").
 
 ## Decisions
 One line per decision to follow; reasons, who decided and what was rejected: docs/decisions.md.
@@ -77,8 +79,8 @@ One line per decision to follow; reasons, who decided and what was rejected: doc
 - docs/development.md: building the app yourself and working on it (moved out of the README 2026-11-15).
 - CHANGELOG.md: what changed in each version, for users.
 - docs/local.md: this PC's paths and copy-ready commands (gitignored).
-- docs/todo.md: the list and "Where we are"; docs/todo/: one file per to-do.
-- docs/archive/: finished to-dos' files, read only when a to-do names one.
+- docs/tracker.md: rules for the issues.
+- docs/archive/: to-do files from before 2026-12-23 and the finished list before the public release (public-release.md); read only when an issue or doc names one.
 - docs/decisions.md: decisions with reasons.
 - docs/research/: one file per topic (start with prior-art.md).
 

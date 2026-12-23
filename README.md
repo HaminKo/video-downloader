@@ -7,7 +7,7 @@ It does not download from DRM-protected services (Netflix, Disney+, Spotify and 
 ![The Video Downloader window: a link box, MP4 or MP3 with quality and subtitles, and a list of past downloads with one in progress](docs/images/window.png)
 
 ## Status
-Downloading works, and when a download fails the window says why in plain words. Reddit works once you've signed in ([Signing in](docs/signing-in.md)). What changed in each version is in [CHANGELOG.md](CHANGELOG.md), what comes next in [docs/todo.md](docs/todo.md).
+Downloading works, and when a download fails the window says why in plain words. Reddit works once you've signed in ([Signing in](docs/signing-in.md)). What changed in each version is in [CHANGELOG.md](CHANGELOG.md), what comes next in the [issues](../../issues).
 
 ## Using it
 Paste a link, choose **Video (MP4)** or **Audio only (MP3)** and, for a video, its quality (Best, 720p or 480p) and whether you want English subtitles, then press Download (or Enter).

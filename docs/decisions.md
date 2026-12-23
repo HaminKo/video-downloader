@@ -2,6 +2,14 @@
 
 Each entry: `## YYYY-MM-DD: the decision` as the heading, then the reason, who decided, and what was rejected and why. Newest first.
 
+## 2026-12-23: To-dos are GitHub issues on a Projects board
+- **Decision:** docs/todo.md and docs/todo/ are gone. Every to-do is an issue with the same number (#N = To do N) on a private board; rules in docs/tracker.md. All 22 were finished, so #1 to #22 are closed and the board starts empty. Decisions and research stay in git. An issue closes only when the user pushes a commit that says "Fixes #N", written after the user's test.
+- **Reason:** one way to track work in all the user's projects, which Hermes can also read and update; the list file no longer changes with nearly every commit (measured in the user's sc-map-library, which moved first).
+- The Tracker line in CLAUDE.md says "this repo" instead of the repo's full name: the owner is the GitHub login, which stays out of tracked files. tracker.py reads it from the git remote.
+- The repo is public, so everyone can read the issues; only the board is private.
+- **Who decided:** the user approved moving all projects, the public ones too. Claude chose the details while the user slept: no area labels and no "Public release" milestone (that list was finished); the list itself is kept in docs/archive/public-release.md; what to watch at the next yt-dlp release stays a note (docs/research/yt-dlp-update.md), not an issue; the README links to the issues page.
+- **Rejected:** keeping the list in files; renumbering; an issue for "Later" (it was empty); the login in the Tracker line.
+
 ## 2026-11-15: The README's Development section moves to docs/development.md
 - **Decision:** the README's "Development" subsections, "Building it yourself" and "Working on the app", moved word for word into docs/development.md (only heading levels and link targets changed). The README keeps the "Development" heading with two bullets linking to the two sections; its "To build Setup yourself instead" line and docs/using.md's three `README, "Development"` pointers now link there. Measured: README 91 to 56 lines, "Development" 39 to 4 lines, install still at line 24.
 - **Reason:** the README rule (~/.claude/CLAUDE.md, "README"). "Development" renders to about 59 lines (estimate, wrapped at 100 characters), more than a screen, and held details that change: the GUI test's time, what `yt-dlp -v` prints, the build's output files. It had grown since the 2026-11-15 check that found the README fitting (73 lines), when "Building it yourself" was added for the Setup.exe release.
@@ -41,7 +49,7 @@ Each entry: `## YYYY-MM-DD: the decision` as the heading, then the reason, who d
   - a Setup.exe name without spaces: changes setup.iss, the tests and the docs, only for the downloaded file's name
 
 ## 2026-11-15: The repo goes public with its history; the commit e-mail stays in it
-- **Decision:** the pre-release privacy scan found nothing from CLAUDE.md's "Never in tracked files" list in the tracked files, in any of the 48 commits, or in the built app (docs/todo.md, the scan's item), so the repo goes public as it is, with no new repo. Every commit carries the repo's commit identity, including its e-mail address (docs/local.md). It stays there, and new commits keep using it.
+- **Decision:** the pre-release privacy scan found nothing from CLAUDE.md's "Never in tracked files" list in the tracked files, in any of the 48 commits, or in the built app (docs/archive/public-release.md, the scan's item), so the repo goes public as it is, with no new repo. Every commit carries the repo's commit identity, including its e-mail address (docs/local.md). It stays there, and new commits keep using it.
 - **Reason:** only someone who clones the repo or opens a commit's patch sees the e-mail, the same "digging through history" the user already accepts for the login in old commits. The cost is some spam from bots that collect addresses from public repos.
 - **Who decided:** the user, taking Claude's suggestion.
 - **Rejected:**
@@ -86,7 +94,7 @@ Each entry: `## YYYY-MM-DD: the decision` as the heading, then the reason, who d
 - **Rejected** (Claude, while fixing): a GitHub URL in the sign-in messages: it holds the GitHub login (CLAUDE.md "Never in tracked files"); the file's name is enough, as the README links it.
 
 ## 2026-11-15: The README's picture is the "history" screenshot, docs/images/window.png
-- **Decision:** the README shows one picture of the window, right under its first lines: the "history" screen of `python tests/gui/screenshots.py`, copied by hand to docs/images/window.png. When the window's look changes, it is taken and copied again (CLAUDE.md "Docs to update"). Second item of "Before a public release" (docs/todo.md).
+- **Decision:** the README shows one picture of the window, right under its first lines: the "history" screen of `python tests/gui/screenshots.py`, copied by hand to docs/images/window.png. When the window's look changes, it is taken and copied again (CLAUDE.md "Docs to update"). Second item of "Before a public release" (docs/archive/public-release.md).
 - **Reason:** of the window's screens, "history" shows the most at once: MP4 and MP3, the three qualities, subtitles, past downloads and one in progress. Its titles are made up by the test, and no screen shows a personal path (the status line says "Downloads\Videos", checked). 903 × 571 px, 19 KB.
 - **Who decided:** Claude, on the to-do list's own suggestion (screenshots.py); the user can pick another screen.
 - **Rejected:**
@@ -96,7 +104,7 @@ Each entry: `## YYYY-MM-DD: the decision` as the heading, then the reason, who d
   - the Chrome popup as a second picture: the README's rule asks for a picture, not a gallery; docs/using.md could show it later
 
 ## 2026-11-15: MIT license, "Copyright (c) 2026 the video-downloader authors"
-- **Decision:** the repo is under the MIT license: LICENSE in the root, a License line at the end of the README. The copyright line names "the video-downloader authors", not a person. No license header in each source file. First item of "Before a public release" (docs/todo.md).
+- **Decision:** the repo is under the MIT license: LICENSE in the root, a License line at the end of the README. The copyright line names "the video-downloader authors", not a person. No license header in each source file. First item of "Before a public release" (docs/archive/public-release.md).
 - **Reason:** MIT was the user's choice (the "goes public" entry below). The group name keeps the GitHub login out of tracked files (CLAUDE.md "Never in tracked files"); git history still records the author. The same wording as the user's other public projects.
 - **Who decided:** Claude, following the user's choice of MIT and the wording of their other projects; the user can change the name before the repo goes public.
 - **Rejected:**
@@ -128,7 +136,7 @@ Each entry: `## YYYY-MM-DD: the decision` as the heading, then the reason, who d
   - updating from the project too: `pip install -U` already does it
 
 ## 2026-11-14: The project goes public, after the app learns to update yt-dlp itself (To do 21)
-- **Decision:** the repo goes public once To do 21 (yt-dlp updates itself) and the "Before a public release" list in docs/todo.md are done; the license is MIT. Setup.exe as a GitHub Release download is on that list, asked again then.
+- **Decision:** the repo goes public once To do 21 (yt-dlp updates itself) and the "Before a public release" list (docs/archive/public-release.md) are done; the license is MIT. Setup.exe as a GitHub Release download is on that list, asked again then.
 - **Reason:** the user wants the project public, like their other projects. Today only a new build updates yt-dlp, so a Setup.exe other people install would stop working for YouTube after its next change. The project's setup (2026-11-10) had no "Before a public release" list: its public-or-private answer wasn't written down, likely "private" (the Goal says "for one person").
 - **Who decided:** the user, on Claude's suggestions (2026-11-14).
 - **Rejected:**
